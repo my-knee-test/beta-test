@@ -176,7 +176,7 @@
     }
     .summary-block p {
       font-size: 1rem; font-weight: 600;
-      line-height: 1.7; color: #1f2937; text-align: left;
+      line-height: 1.7; color: #1f2937; text-align: justify;
     }
     .loading-row {
       display: flex; align-items: center; gap: 10px;
@@ -452,7 +452,7 @@
 
   /* ── Utilities ── */
   function esc(s) {
-    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   }
   function stripMd(s) {
     return s.replace(/\*\*([^*]+)\*\*/g,'$1').replace(/\*([^*]+)\*/g,'$1').trim();
@@ -494,7 +494,8 @@
     var metaParts = [
       data.podcastName  ? '<span class="meta-item"><strong>'+modeLabel+':</strong> '+esc(data.podcastName)+'</span>'   : '',
       data.episodeTitle ? '<span class="meta-item"><strong>'+titleLabel+':</strong> '+esc(data.episodeTitle)+'</span>' : '',
-      data.wordCount    ? '<span class="meta-item"><strong>Words:</strong> '+Number(data.wordCount).toLocaleString()+'</span>' : ''
+      data.wordCount    ? '<span class="meta-item"><strong>Words:</strong> '+Number(data.wordCount).toLocaleString()+'</span>' : '',
+      data.podcastUrl   ? '<span class="meta-item"><strong>Link:</strong> <a href="'+esc(data.podcastUrl)+'" target="_blank" rel="noopener">Open</a></span>' : ''
     ].filter(Boolean);
     if (metaParts.length) { meta.innerHTML = metaParts.join(''); meta.classList.remove('hidden'); }
 
